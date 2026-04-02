@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixForce Local - Report & Track Community Issues</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CUSTOM CSS VARIABLES & BASE STYLES
+           ============================================ */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1e293b;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        /* ============================================
+           NAVIGATION STYLES
+           ============================================ */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+            padding: 0.75rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .navbar-brand i {
+            margin-right: 0.5rem;
+            color: #60a5fa;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            padding: 0.75rem 1rem !important;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background: rgba(255,255,255,0.15);
+        }
+        
+        /* Mobile bottom navigation for touch-friendly experience */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 0.5rem 0;
+        }
+        
+        .mobile-nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .mobile-nav-item i {
+            display: block;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary-color);
+        }
+        
+        /* ============================================
+           SECTION CONTAINERS
+           ============================================ */
+        .section-container {
+            display: none;
+            animation: fadeIn 0.4s ease;
+            padding-bottom: 5rem; /* Space for mobile nav */
+        }
+        
+        .section-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ============================================
+           HERO SECTION STYLES
+           ============================================ */
+        .hero-section {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #3b82f6 100%);
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.15;
+            background-image: url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title {
+            color: white;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title span {
+            color: #60a5fa;
+        }
+        
+        .hero-subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-number {
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .hero-stat-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.875rem;
+        }
+        
+        /* ============================================
+           BUTTON STYLES
+           ============================================ */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border: none;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            color: white;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+            color: white;
+        }
+        
+        .btn-secondary-custom {
+            background: white;
+            color: var(--dark-color);
+            border: 2px solid #e2e8f0;
+            padding: 0.875rem 2rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-secondary-custom:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-success-custom {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #059669 100%);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            color: white;
+        }
+        
+        /* ============================================
+           CARD STYLES
+           ============================================ */
+        .feature-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon.blue { background: #dbeafe; color: var(--primary-color); }
+        .feature-icon.green { background: #d1fae5; color: var(--secondary-color); }
+        .feature-icon.orange { background: #fef3c7; color: var(--accent-color); }
+        
+        /* ============================================
+           FORM STYLES
+           ============================================ */
+        .form-section {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .form-header i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .form-body {
+            padding: 2rem;
+        }
+        
+        .form-floating-custom {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-floating-custom .form-control,
+        .form-floating-custom .form-select {
+            border-radius: 0.75rem;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 1rem 1rem 3rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-floating-custom .form-control:focus,
+        .form-floating-custom .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-floating-custom i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.125rem;
+            z-index: 2;
+        }
+        
+        .form-floating-custom textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-floating-custom textarea ~ i {
+            top: 1.5rem;
+            transform: none;
+        }
+        
+        /* File upload styling */
+        .file-upload {
+            border: 2px dashed #cbd5e1;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background: #f8fafc;
+        }
+        
+        .file-upload i {
+            font-size: 2.5rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+        }
+        
+        /* ============================================
+           TRACKING SECTION STYLES
+           ============================================ */
+        .tracking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .tracking-input-group {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.5rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .tracking-input-group .form-control {
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.125rem;
+        }
+        
+        .tracking-input-group .form-control:focus {
+            box-shadow: none;
+        }
+        
+        /* Progress tracker */
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 3rem 0;
+        }
+        
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            z-index: 1;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1rem;
+            color: #94a3b8;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.active .step-circle {
+            border-color: var(--secondary-color);
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .progress-step.completed .step-circle {
+            border-color: var(--secondary-color);
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        
+        .progress-step.active .step-label {
+            color: var(--secondary-color);
+        }
+        
+        /* Tracking result card */
+        .tracking-result {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        
+        .tracking-result-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.in-progress {
+            background: #dbeafe;
+            color: var(--primary-color);
+        }
+        
+        .status-badge.resolved {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .status-badge.submitted {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            margin-left: -5px;
+        }
+        
+        .timeline-item.completed::before {
+            background: var(--secondary-color);
+        }
+        
+        .timeline-date {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .timeline-content {
+            font-weight: 500;
+        }
+        
+        /* ============================================
+           COMMUNITY FEED STYLES
+           ============================================ */
+        .feed-filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .issue-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        
+        .issue-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .issue-card-header {
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .issue-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .issue-category.infrastructure {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .issue-category.sanitation {
+            background: #d1fae5;
+            color: #059669;
+        }
+        
+        .issue-category.safety {
+            background: #dbeafe;
+            color: var(--primary-color);
+        }
+        
+        .issue-category.environment {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .issue-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .issue-card-body {
+            padding: 1.25rem;
+        }
+        
+        .issue-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .issue-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .issue-description {
+            color: #64748b;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .issue-card-footer {
+            padding: 1rem 1.25rem;
+            background: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .issue-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .issue-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+        
+        .vote-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .vote-btn:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        
+        /* ============================================
+           UTILITY STYLES
+           ============================================ */
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark-color);
+        }
+        
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Map placeholder */
+        .map-placeholder {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border-radius: 1rem;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            border: 2px dashed #a5b4fc;
+        }
+        
+        .map-placeholder i {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        /* ============================================
+           RESPONSIVE STYLES
+           ============================================ */
+        @media (max-width: 991.98px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-nav {
+                display: flex;
+            }
+            
+            .hero-section {
+                min-height: 60vh;
+                padding: 2rem 0;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .progress-tracker::before {
+                left: 15%;
+                right: 15%;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .hero-stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .progress-step {
+                transform: scale(0.85);
+            }
+            
+            .step-label {
+                font-size: 0.625rem;
+            }
+            
+            .form-body {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Focus styles for accessibility */
+        .btn:focus, .form-control:focus, .nav-link:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.3);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         DESKTOP NAVIGATION
+         Visible on larger screens with full menu
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg desktop-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')">
+                <i class="fas fa-city"></i>FixForce Local
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('home')" data-section="home">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('report')" data-section="report">
+                            <i class="fas fa-plus-circle"></i>Report Issue
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('track')" data-section="track">
+                            <i class="fas fa-search-location"></i>Track Issue
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('feed')" data-section="feed">
+                            <i class="fas fa-users"></i>Community Feed
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Spacer for desktop nav -->
+    <div class="desktop-nav" style="height: 70px;"></div>
+
+    <!-- ============================================
+         SECTION 1: HOME / LANDING PAGE
+         Hero section with stats and feature cards
+         ============================================ -->
+    <section id="home" class="section-container active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="container hero-content">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="hero-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            Trusted by 50,000+ citizens
+                        </div>
+                        <h1 class="hero-title">
+                            Fix Your City.<br>
+                            <span>Build Your Community.</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            Report infrastructure issues, track repairs in real-time, and collaborate with neighbors to make your local area better for everyone.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn-primary-custom" onclick="showSection('report')">
+                                <i class="fas fa-plus-circle"></i>Report an Issue
+                            </button>
+                            <button class="btn-secondary-custom" onclick="showSection('track')">
+                                <i class="fas fa-search"></i>Track Your Report
+                            </button>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <div class="hero-stat-number">12,847</div>
+                                <div class="hero-stat-label">Issues Resolved</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-number">48h</div>
+                                <div class="hero-stat-label">Avg. Response</div>
+                            </div>
+                            <div class="hero-stat">
+                                <div class="hero-stat-number">94%</div>
+                                <div class="hero-stat-label">Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="container py-5 my-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">How FixForce Works</h2>
+                <p class="section-subtitle">Three simple steps to improve your community</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon blue">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>Report an Issue</h4>
+                        <p class="text-muted">Snap a photo, describe the problem, and pinpoint the location. It takes less than 2 minutes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon orange">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4>Track Progress</h4>
+                        <p class="text-muted">Follow your report through every stage with real-time updates and transparent communication.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon green">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>See Results</h4>
+                        <p class="text-muted">Get notified when issues are resolved and celebrate community improvements together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Preview -->
+        <div class="container pb-5 mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="section-title mb-0">Recent Community Activity</h2>
+                    <p class="text-muted mb-0">See what's happening near you</p>
+                </div>
+                <button class="btn btn-outline-primary" onclick="showSection('feed')">
+                    View All <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <div class="issue-card-header">
+                            <span class="issue-category infrastructure">
+                                <i class="fas fa-road"></i>Infrastructure
+                            </span>
+                            <span class="status-badge resolved">
+                                <i class="fas fa-check"></i>Resolved
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Main St & 5th Ave
+                            </div>
+                            <h5 class="issue-title">Pothole Repair Completed</h5>
+                            <p class="issue-description">Large pothole causing traffic issues has been filled and resurfaced.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>2 days ago</span>
+                                <span><i class="fas fa-comment"></i>12</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>24
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <div class="issue-card-header">
+                            <span class="issue-category sanitation">
+                                <i class="fas fa-trash"></i>Sanitation
+                            </span>
+                            <span class="status-badge in-progress">
+                                <i class="fas fa-spinner fa-spin"></i>In Progress
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Riverside Park
+                            </div>
+                            <h5 class="issue-title">Illegal Dumping Cleanup</h5>
+                            <p class="issue-description">Construction debris reported near playground. Crew assigned for pickup.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>5 hours ago</span>
+                                <span><i class="fas fa-comment"></i>8</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>31
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <div class="issue-card-header">
+                            <span class="issue-category safety">
+                                <i class="fas fa-exclamation-triangle"></i>Safety
+                            </span>
+                            <span class="status-badge submitted">
+                                <i class="fas fa-clock"></i>Submitted
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Oak Street Bridge
+                            </div>
+                            <h5 class="issue-title">Broken Street Light</h5>
+                            <p class="issue-description">Multiple lights out creating dark spot on pedestrian walkway.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>1 day ago</span>
+                                <span><i class="fas fa-comment"></i>5</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>18
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 2: REPORT ISSUE FORM
+         Multi-field form with icons and validation styling
+         ============================================ -->
+    <section id="report" class="section-container">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-section">
+                        <!-- Form Header -->
+                        <div class="form-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3 class="mb-2">Report an Issue</h3>
+                            <p class="mb-0 opacity-75">Help us improve your community by reporting problems you encounter</p>
+                        </div>
+                        
+                        <!-- Form Body -->
+                        <div class="form-body">
+                            <!-- Django form template syntax - replace with actual form fields -->
+                            <form method="post" action="#" enctype="multipart/form-data">
+                            
+                                
+                                <!-- Category Selection -->
+                                <div class="form-floating-custom">
+                                    <i class="fas fa-tag"></i>
+                                    <select class="form-select" id="category" name="category" required>
+                                        <option value="" selected disabled>Select Issue Category</option>
+                                        <option value="infrastructure">🏗️ Infrastructure (Roads, Sidewalks)</option>
+                                        <option value="sanitation">🗑️ Sanitation & Waste</option>
+                                        <option value="safety">🚨 Public Safety</option>
+                                        <option value="environment">🌳 Environment & Parks</option>
+                                        <option value="utilities">💡 Utilities (Lights, Water)</option>
+                                        <option value="transport">🚌 Transportation</option>
+                                        <option value="other">📋 Other</option>
+                                    </select>
+                                </div>
+                                
+                                <!-- Location Input with Map -->
+                                <div class="form-floating-custom">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" class="form-control" id="location" name="location" 
+                                           placeholder="Enter address or landmark" required>
+                                    <label for="location" style="left: 3rem;">Location / Address</label>
+                                </div>
+                                
+                                <!-- Map Placeholder -->
+                                <div class="map-placeholder mb-4">
+                                    <i class="fas fa-map"></i>
+                                    <span>Interactive map will appear here</span>
+                                    <small class="text-muted">Click to set precise location</small>
+                                </div>
+                                
+                                <!-- Description -->
+                                <div class="form-floating-custom">
+                                    <i class="fas fa-align-left"></i>
+                                    <textarea class="form-control" id="description" name="description" 
+                                              placeholder="Describe the issue in detail" required></textarea>
+                                    <label for="description" style="left: 3rem; top: 1.25rem;">Detailed Description</label>
+                                </div>
+                                
+                                <!-- Photo Upload -->
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold mb-2">
+                                        <i class="fas fa-camera me-2 text-primary"></i>Add Photos (Optional)
+                                    </label>
+                                    <div class="file-upload" onclick="document.getElementById('photos').click()">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p class="mb-1 fw-medium">Click to upload photos</p>
+                                        <small class="text-muted">or drag and drop files here</small>
+                                        <input type="file" id="photos" name="photos" multiple accept="image/*" 
+                                               class="d-none" onchange="handleFileSelect(this)">
+                                    </div>
+                                    <div id="file-preview" class="mt-3 d-flex flex-wrap gap-2"></div>
+                                </div>
+                                
+                                <!-- Contact Info (Optional) -->
+                                <div class="form-floating-custom">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           placeholder="your@email.com">
+                                    <label for="email" style="left: 3rem;">Email for Updates (Optional)</label>
+                                </div>
+                                
+                                <!-- Submit Button -->
+                                <button type="submit" class="btn-success-custom w-100">
+                                    <i class="fas fa-paper-plane"></i>Submit Report
+                                </button>
+                                
+                                <p class="text-center text-muted mt-3 mb-0 small">
+                                    <i class="fas fa-shield-alt me-1"></i>
+                                    Your report will be reviewed within 24 hours
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 3: TRACK ISSUE
+         Reference lookup with visual progress tracker
+         ============================================ -->
+    <section id="track" class="section-container">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Track Your Report</h2>
+                <p class="section-subtitle">Enter your reference number to see the latest status</p>
+            </div>
+            
+            <div class="tracking-container">
+                <!-- Search Input -->
+                <div class="tracking-input-group mb-5">
+                    <input type="text" class="form-control" id="tracking-number" 
+                           placeholder="Enter reference number (e.g., FF-2024-001234)" 
+                           value="FF-2024-001234">
+                    <button class="btn-primary-custom" onclick="trackIssue()">
+                        <i class="fas fa-search"></i>Track
+                    </button>
+                </div>
+                
+                <!-- Tracking Result -->
+                <div class="tracking-result">
+                    <!-- Result Header -->
+                    <div class="tracking-result-header">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <small class="text-muted text-uppercase fw-semibold">Reference Number</small>
+                                <h4 class="mb-0">FF-2024-001234</h4>
+                            </div>
+                            <span class="status-badge in-progress">
+                                <i class="fas fa-spinner fa-spin"></i>In Progress
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Tracker -->
+                    <div class="p-4">
+                        <div class="progress-tracker">
+                            <div class="progress-line" style="width: 50%;"></div>
+                            
+                            <div class="progress-step completed">
+                                <div class="step-circle">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="step-label">Submitted</div>
+                            </div>
+                            
+                            <div class="progress-step completed">
+                                <div class="step-circle">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="step-label">Under Review</div>
+                            </div>
+                            
+                            <div class="progress-step active">
+                                <div class="step-circle">
+                                    <i class="fas fa-hard-hat"></i>
+                                </div>
+                                <div class="step-label">In Progress</div>
+                            </div>
+                            
+                            <div class="progress-step">
+                                <div class="step-circle">
+                                    <i class="fas fa-flag-checkered"></i>
+                                </div>
+                                <div class="step-label">Resolved</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Issue Details -->
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="feature-icon blue" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                                        <i class="fas fa-tag"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted text-uppercase fw-semibold">Category</small>
+                                        <p class="mb-0 fw-medium">Infrastructure - Road Damage</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="feature-icon orange" style="width: 48px; height: 48px; font-size: 1.25rem;">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted text-uppercase fw-semibold">Location</small>
+                                        <p class="mb-0 fw-medium">1450 Oak Street, District 4</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Updates -->
+                        <h6 class="fw-bold mb-3">
+                            <i class="fas fa-history me-2 text-primary"></i>Status Updates
+                        </h6>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-date">Jan 15, 2024 at 9:30 AM</div>
+                                <div class="timeline-content">Issue submitted by citizen</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-date">Jan 15, 2024 at 2:15 PM</div>
+                                <div class="timeline-content">Assigned to Public Works Department for review</div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-date">Jan 16, 2024 at 10:00 AM</div>
+                                <div class="timeline-content">Site inspection completed. Repair crew scheduled.</div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-date">Jan 17, 2024 at 8:00 AM</div>
+                                <div class="timeline-content">
+                                    <strong>Work in progress:</strong> Road crew on site performing repairs. Estimated completion: Jan 18, 2:00 PM.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 mt-4 pt-4 border-top">
+                            <button class="btn btn-outline-primary flex-fill">
+                                <i class="fas fa-comment me-2"></i>Add Comment
+                            </button>
+                            <button class="btn btn-outline-secondary flex-fill">
+                                <i class="fas fa-bell me-2"></i>Get Updates
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECTION 4: COMMUNITY FEED
+         Card-based display of all reported issues
+         ============================================ -->
+    <section id="feed" class="section-container">
+        <div class="container py-4">
+            <!-- Feed Header -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="section-title mb-0">Community Feed</h2>
+                    <p class="text-muted mb-0">See what your neighbors are reporting</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <select class="form-select" style="width: auto;">
+                        <option>Most Recent</option>
+                        <option>Most Voted</option>
+                        <option>Near Me</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="feed-filters">
+                <button class="filter-btn active">All Issues</button>
+                <button class="filter-btn">Infrastructure</button>
+                <button class="filter-btn">Sanitation</button>
+                <button class="filter-btn">Safety</button>
+                <button class="filter-btn">Environment</button>
+                <button class="filter-btn">Resolved</button>
+            </div>
+            
+            <!-- Issues Grid -->
+            <div class="row g-4">
+                <!-- Issue Card 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <img src="https://images.unsplash.com/photo-1518005052357-e98719a2ca2d?w=600&h=400&fit=crop" 
+                             alt="Pothole" class="issue-image">
+                        <div class="issue-card-header">
+                            <span class="issue-category infrastructure">
+                                <i class="fas fa-road"></i>Infrastructure
+                            </span>
+                            <span class="status-badge resolved">
+                                <i class="fas fa-check"></i>Resolved
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                1450 Oak Street, District 4
+                            </div>
+                            <h5 class="issue-title">Large Pothole Causing Tire Damage</h5>
+                            <p class="issue-description">Deep pothole in right lane causing vehicles to swerve dangerously. Multiple residents have reported tire damage.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>2 days ago</span>
+                                <span><i class="fas fa-comment"></i>12 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>47
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issue Card 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=600&h=400&fit=crop" 
+                             alt="Graffiti" class="issue-image">
+                        <div class="issue-card-header">
+                            <span class="issue-category safety">
+                                <i class="fas fa-exclamation-triangle"></i>Safety
+                            </span>
+                            <span class="status-badge in-progress">
+                                <i class="fas fa-spinner fa-spin"></i>In Progress
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Riverside Park, North Entrance
+                            </div>
+                            <h5 class="issue-title">Graffiti on Public Monument</h5>
+                            <p class="issue-description">Vandalism on the veterans memorial. Cleanup crew has been dispatched and should arrive tomorrow morning.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>5 hours ago</span>
+                                <span><i class="fas fa-comment"></i>8 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>31
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issue Card 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" 
+                             alt="Trash" class="issue-image">
+                        <div class="issue-card-header">
+                            <span class="issue-category sanitation">
+                                <i class="fas fa-trash"></i>Sanitation
+                            </span>
+                            <span class="status-badge submitted">
+                                <i class="fas fa-clock"></i>Submitted
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Corner of Main St & 5th Ave
+                            </div>
+                            <h5 class="issue-title">Overflowing Public Trash Bins</h5>
+                            <p class="issue-description">Trash bins haven't been emptied in over a week. Attracting pests and creating unpleasant odors for nearby businesses.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>1 day ago</span>
+                                <span><i class="fas fa-comment"></i>15 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>52
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issue Card 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <div class="issue-card-header">
+                            <span class="issue-category environment">
+                                <i class="fas fa-leaf"></i>Environment
+                            </span>
+                            <span class="status-badge in-progress">
+                                <i class="fas fa-spinner fa-spin"></i>In Progress
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Green Valley Park
+                            </div>
+                            <h5 class="issue-title">Dead Trees Need Removal</h5>
+                            <p class="issue-description">Three dead oak trees near playground pose falling hazard. Forestry department scheduled for assessment next week.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>3 days ago</span>
+                                <span><i class="fas fa-comment"></i>6 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>28
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issue Card 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=600&h=400&fit=crop" 
+                             alt="Street light" class="issue-image">
+                        <div class="issue-card-header">
+                            <span class="issue-category infrastructure">
+                                <i class="fas fa-lightbulb"></i>Utilities
+                            </span>
+                            <span class="status-badge resolved">
+                                <i class="fas fa-check"></i>Resolved
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                890 Pine Street
+                            </div>
+                            <h5 class="issue-title">Street Light Out for 2 Weeks</h5>
+                            <p class="issue-description">Dark stretch of sidewalk creating safety concerns for evening commuters. LED replacement installed and working.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>1 week ago</span>
+                                <span><i class="fas fa-comment"></i>22 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>89
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Issue Card 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="issue-card">
+                        <div class="issue-card-header">
+                            <span class="issue-category safety">
+                                <i class="fas fa-car"></i>Transport
+                            </span>
+                            <span class="status-badge submitted">
+                                <i class="fas fa-clock"></i>Submitted
+                            </span>
+                        </div>
+                        <div class="issue-card-body">
+                            <div class="issue-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                School Zone - Lincoln Elementary
+                            </div>
+                            <h5 class="issue-title">Faded Crosswalk Lines</h5>
+                            <p class="issue-description">Crosswalk markings barely visible, dangerous for children crossing. Requesting immediate repainting before school resumes.</p>
+                        </div>
+                        <div class="issue-card-footer">
+                            <div class="issue-meta">
+                                <span><i class="fas fa-clock"></i>4 hours ago</span>
+                                <span><i class="fas fa-comment"></i>3 comments</span>
+                            </div>
+                            <button class="vote-btn">
+                                <i class="fas fa-thumbs-up"></i>41
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-spinner me-2"></i>Load More Issues
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MOBILE BOTTOM NAVIGATION
+         Fixed bottom bar for easy thumb access
+         ============================================ -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active" onclick="showSection('home')" data-section="home">
+            <i class="fas fa-home"></i>Home
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showSection('report')" data-section="report">
+            <i class="fas fa-plus-circle"></i>Report
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showSection('track')" data-section="track">
+            <i class="fas fa-search"></i>Track
+        </a>
+        <a href="#" class="mobile-nav-item" onclick="showSection('feed')" data-section="feed">
+            <i class="fas fa-users"></i>Feed
+        </a>
+    </nav>
+
+    <!-- ============================================
+         JAVASCRIPT FOR INTERACTIVITY
+         Section switching and form handling
+         ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /**
+         * Switch between main sections of the app
+         * Updates both desktop nav and mobile nav active states
+         */
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-container').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show target section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update desktop nav
+            document.querySelectorAll('.desktop-nav .nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.section === sectionId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update mobile nav
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === sectionId) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        /**
+         * Handle file selection for photo upload
+         * Shows preview of selected files
+         */
+        function handleFileSelect(input) {
+            const preview = document.getElementById('file-preview');
+            preview.innerHTML = '';
+            
+            Array.from(input.files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const div = document.createElement('div');
+                        div.className = 'position-relative';
+                        div.innerHTML = `
+                            <img src="${e.target.result}" class="rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                            <button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0 rounded-circle p-1" 
+                                    style="width: 20px; height: 20px; font-size: 10px;" onclick="this.parentElement.remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        preview.appendChild(div);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        /**
+         * Simulate tracking lookup
+         * In production, this would make an API call
+         */
+        function trackIssue() {
+            const btn = document.querySelector('.tracking-input-group button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Searching...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                // Result is already displayed in template
+                // In production, this would populate with API response
+            }, 800);
+        }
+        
+        // Filter button interactions
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initialization code
+        });
+    </script>
+</body>
+</html>
